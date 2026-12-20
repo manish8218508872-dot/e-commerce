@@ -28,7 +28,7 @@ public final class InventoryService {
     }
 
     public Optional<Inventory> findStock(long skuId) {
-        return inventory.findBySkuId(skuId);
+        return transactions.inTransaction(() -> inventory.findBySkuId(skuId));
     }
 
     /** Holds stock for an order the caller has already inserted in the checkout transaction. */
